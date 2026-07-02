@@ -139,19 +139,6 @@ python scripts/run_demo_cases.py
 
 未配置 Key 时返回 mock 天气，便于演示。
 
-## Open WebUI：`open-webui serve` 报错（PyTorch / LangChain / LRScheduler）
-
-若在**全局 Python**（例如 `D:\python`）里执行 `open-webui serve` 出现：
-
-- `PyTorch >= 2.4 is required but found 2.x`
-- `Failed to initialize NumPy: _ARRAY_API not found`
-- `NameError: name 'LRScheduler' is not defined`（多由 **torch、numpy、transformers、sentence-transformers** 版本互斥引起）
-
-说明 **Open WebUI 与当前环境里其它包冲突**，不建议继续在同一全局环境硬修。
-
-**推荐做法：用 Docker 跑 Open WebUI**（与 bishe2、与本机 `D:\python` 隔离）：
-
-```powershell
 docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway -v open-webui:/app/backend/data --name open-webui ghcr.io/open-webui/open-webui:main
 ```
 
