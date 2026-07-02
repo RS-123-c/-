@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>智能校园能碳数字孪生驾驶舱</title>
+    <link rel="stylesheet" href="/dashboard-assets/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  </head>
+  <body>
+    <div class="dashboard-bg"></div>
+    <main class="dashboard">
+      <header class="topbar">
+        <h1>智能校园能碳专家助手</h1>
+        <p>数字孪生场景视图：碳核算 + 历史天气 + 智能建议</p>
+      </header>
+
+      <section class="layout">
+        <aside class="panel left-panel">
+          <div class="panel-title">
+            <span>场景 1</span>
+            <h2>指定时段碳排放用电结构</h2>
+          </div>
+          <div id="carbonPie" class="chart-box"></div>
+          <div class="legend-note">
+            数据来源：分钟级设备用电累计（电视/洗衣机/空调/其他）
+          </div>
+        </aside>
+
+        <section class="panel center-panel">
+          <div class="panel-title">
+            <span>交互中枢</span>
+            <h2>Agent 对话（GPT 风格）</h2>
+          </div>
+
+          <div class="quick-actions">
+            <button class="quick-btn" data-prompt="查询2020-05-01的空调数据（按小时汇总）">
+              单日空调查询
+            </button>
+            <button class="quick-btn" data-prompt="生成2020-05-01到2020-06-12的空调曲线图，文件名称为：空调曲线_业务场景.png">
+              生成空调曲线图
+            </button>
+            <button class="quick-btn" data-prompt="生成2020-05-01到2020-06-12的图表分析，并保存到data目录，文件名称为：深圳大学_空调图表分析_最新.docx">
+              图表+分析报告
+            </button>
+            <button class="quick-btn" data-prompt="生成一份2020-05-01到2020-05-21的碳排放核算报告。保存到data目录下，文件名称为：深圳大学_碳排放核算_最新1.docx。给出生成的文件路径链接。">
+              碳核算报告
+            </button>
+          </div>
+
+          <div class="memory-toolbar">
+            <label class="memory-toggle">
+              <input id="memoryEnabled" type="checkbox" checked />
+              <span>启用短期记忆（最近6轮）</span>
+            </label>
+            <button id="clearMemoryBtn" type="button" class="memory-clear-btn">清空记忆</button>
+          </div>
+
+          <div id="chatWindow" class="chat-window">
+            <div class="msg assistant">
+              <div class="role">assistant</div>
+              <div class="bubble">
+                你好，我是智能校园能碳专家助手。你可以输入：
+                “统计 2020-05-01 到 2020-05-07 的碳排放并给出节能建议”。
+              </div>
+            </div>
+          </div>
+
+          <form id="chatForm" class="chat-input-row">
+            <input
+              id="chatInput"
+              type="text"
+              placeholder="输入你的问题（如：查询深圳大学历史天气，并给出空调建议）"
+              autocomplete="off"
+            />
+            <button type="submit">发送</button>
+          </form>
+
+          <div class="result-card">
+            <div class="result-title">Agent 建议结果</div>
+            <div id="adviceText" class="result-body">
+              建议结果会展示在这里（自动从 Agent 返回中提取）。
+            </div>
+          </div>
+
+          <div class="result-card">
+            <div class="result-title">执行产物与路径</div>
+            <div id="artifactPanel" class="artifact-panel">
+              <div>暂无执行产物。</div>
+            </div>
+          </div>
+
+          <div class="result-card">
+            <div class="result-title">短期记忆快照</div>
+            <div id="memoryPanel" class="artifact-panel">
+              <div>暂无记忆。</div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel right-panel">
+          <div class="panel-title">
+            <span>场景 2</span>
+            <h2>历史天气查询表</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>时间</th>
+                  <th>天气</th>
+                  <th>温度</th>
+                  <th>湿度</th>
+                  <th>风向</th>
+                  <th>风力</th>
+                </tr>
+              </thead>
+              <tbody id="weatherTbody"></tbody>
+            </table>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/dashboard-assets/app.js"></script>
+  </body>
+</html>
